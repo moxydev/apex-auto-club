@@ -23,7 +23,7 @@ export default async function NewCompetition() {
           cashAlternative: null,
           entryPrice: 2.99,
           maxEntries: 30000,
-          maxPerPerson: 150,
+          maxPerPerson: 5,
           opensAt: new Date(now).toISOString(),
           closesAt: new Date(new Date(now).setFullYear(new Date(now).getFullYear() + 3)).toISOString(),
           status: "draft",
