@@ -15,9 +15,9 @@ export const registerSchema = z.object({
     .regex(/[A-Za-z]/, "Include a letter")
     .regex(/[0-9]/, "Include a number"),
   dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter your date of birth"),
-  region: z.enum(regions, { errorMap: () => ({ message: "Select where you live" }) }),
+  region: z.enum(regions, { error: "Select where you live" }),
   marketingConsent: z.boolean().default(false),
-  acceptTerms: z.literal(true, { errorMap: () => ({ message: "You must accept the terms and privacy policy" }) }),
+  acceptTerms: z.literal(true, { error: "You must accept the terms and privacy policy" }),
 });
 
 export const loginSchema = z.object({
@@ -63,8 +63,8 @@ export const checkoutSchema = z.object({
     phone: z.string().trim().max(20).optional().or(z.literal("")),
   }),
   discountCode: z.string().trim().toUpperCase().max(32).optional().or(z.literal("")),
-  acceptTerms: z.literal(true, { errorMap: () => ({ message: "You must accept the competition terms" }) }),
-  confirmAge: z.literal(true, { errorMap: () => ({ message: "You must confirm you meet the age requirement" }) }),
+  acceptTerms: z.literal(true, { error: "You must accept the competition terms" }),
+  confirmAge: z.literal(true, { error: "You must confirm you meet the age requirement" }),
 });
 
 export const contactSchema = z.object({
@@ -77,7 +77,7 @@ export const contactSchema = z.object({
 
 export const newsletterSchema = z.object({
   email: emailSchema,
-  consent: z.literal(true, { errorMap: () => ({ message: "Please tick to confirm you want to receive emails" }) }),
+  consent: z.literal(true, { error: "Please tick to confirm you want to receive emails" }),
   website: z.string().max(0).optional(),
 });
 

@@ -2,7 +2,7 @@
   "name": "apex-auto-club",
   "version": "1.0.0",
   "private": true,
-  "description": "APEX AUTO CLUB — premium UK car prize competition platform",
+  "description": "APEX AUTO CLUB \u2014 premium UK car prize competition platform",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,23 +16,26 @@
     "@fontsource/barlow-condensed": "^5.3.1",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.47.10",
-    "next": "15.1.6",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
+    "next": "15.5.29",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "server-only": "^0.0.1",
     "stripe": "^17.5.0",
-    "zod": "^3.24.1"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
-    "@types/react": "^19.0.4",
-    "@types/react-dom": "^19.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
+    "postcss": "^8.5.34",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
   },
   "engines": {
     "node": ">=18.18"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   }
 }
