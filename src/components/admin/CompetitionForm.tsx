@@ -164,6 +164,11 @@ export function CompetitionForm({ v }: { v: CompFormValues }) {
 
       <section className="card space-y-5 p-6">
         <h2 className="text-2xl font-semibold">Dates & status</h2>
+        {v.status === "draft" && (
+          <p className="border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-sm text-amber-200">
+            This competition is a <strong>draft</strong> and is hidden from the public. Set Status to <strong>live</strong> and save to publish it.
+          </p>
+        )}
         <div className="grid gap-5 md:grid-cols-3">
           <div>
             <label className="label" htmlFor="cf-opens">Opens (your local time)</label>

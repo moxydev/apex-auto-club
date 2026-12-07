@@ -8,12 +8,14 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [featured, settings, winners, testimonials] = await Promise.all([
+  const [featuredOnly, allLive, settings, winners, testimonials] = await Promise.all([
     getCompetitions({ featured: true }),
+    getCompetitions(),
     getSettings(),
     getWinners(3),
     getTestimonials(),
   ]);
+  const featured = featuredOnly.length ? featuredOnly : allLive;
   const freeRoute = settings.entryModel === "paid_with_free_route";
 
   return (
