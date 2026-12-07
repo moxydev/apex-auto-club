@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCompetitionBySlug, getSettings } from "@/lib/data";
-import { dateTime, effectiveStatus, money, moneyWhole, num } from "@/lib/format";
+import { dateTime, effectiveStatus, inFinalWeek, money, moneyWhole, num } from "@/lib/format";
 import { siteUrl } from "@/lib/config";
 import { Gallery } from "@/components/Gallery";
 import { EntryPanel } from "@/components/EntryPanel";
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const c = await getCompetitionBySlug(slug);
   if (!c) return { title: "Competition not found" };
-  const desc = `Win a ${c.year} ${c.make} ${c.model} worth ${moneyWhole(c.prizeValue)}. ${num(c.maxEntries)} maximum entries. Closes ${dateTime(c.closesAt)}.`;
+  const desc = `Win a ${c.year} ${c.make} ${c.model} worth ${moneyWhole(c.prizeValue)}. ${num(c.maxEntries)} maximum entries. Closes when all entries are sold, or ${dateTime(c.closesAt)} at the latest.`;
   return {
     title: `Win a ${c.year} ${c.title}`,
     description: desc,
@@ -123,8 +123,11 @@ export default async function CompetitionPage({ params }: Params) {
               </p>
             </div>
             <div className="mt-6">
-              <p className="mb-2 text-xs uppercase tracking-widest text-white/50">Closes {dateTime(c.closesAt)} (UK time)</p>
-              {open && <Countdown to={c.closesAt} size="lg" />}
+              <div className="border border-gold/30 bg-gold/5 px-4 py-3">
+                <p className="font-display text-lg uppercase tracking-wider text-white">Closes when all {num(c.maxEntries)} entries are sold</p>
+                <p className="text-sm text-white/60">or on {dateTime(c.closesAt)} (UK time) at the latest — whichever comes first.</p>
+              </div>
+              {open && inFinalWeek(c.closesAt) && <div className="mt-3"><Countdown to={c.closesAt} size="lg" /></div>}
             </div>
             <div className="mt-8">
               <EntryPanel

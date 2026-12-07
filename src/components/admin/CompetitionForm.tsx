@@ -175,7 +175,7 @@ export function CompetitionForm({ v }: { v: CompFormValues }) {
             <input id="cf-opens" type="datetime-local" value={opens} onChange={(ev) => setOpens(ev.target.value)} className="input" />
           </div>
           <div>
-            <label className="label" htmlFor="cf-closes">Closes (your local time)</label>
+            <label className="label" htmlFor="cf-closes">Latest closing date (closes earlier if sold out)</label>
             <input id="cf-closes" type="datetime-local" value={closes} onChange={(ev) => setCloses(ev.target.value)} className="input" />
             {e.closesAt && <p className="field-error">{e.closesAt}</p>}
           </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Competition } from "@/lib/types";
-import { effectiveStatus, money, moneyWhole, num, percentSold, statusLabel, dateTime } from "@/lib/format";
+import { effectiveStatus, money, moneyWhole, num, percentSold, statusLabel, dateOnly, inFinalWeek } from "@/lib/format";
 import { CarArt } from "./CarArt";
 import { Countdown } from "./Countdown";
 
@@ -93,8 +93,19 @@ export function CompetitionCard({ c }: { c: Competition }) {
           <ProgressBar c={c} />
         </div>
         <div className="mt-4">
-          <p className="mb-1.5 text-[10px] uppercase tracking-widest text-white/45">Closes {dateTime(c.closesAt)}</p>
-          {open ? <Countdown to={c.closesAt} /> : <p className="text-sm text-white/60">{statusLabel[s]}</p>}
+          {open && inFinalWeek(c.closesAt) ? (
+            <>
+              <p className="mb-1.5 text-[10px] uppercase tracking-widest text-gold">Final week — closes when sold out or at</p>
+              <Countdown to={c.closesAt} />
+            </>
+          ) : open ? (
+            <div className="border border-white/10 bg-ink/60 px-3 py-2.5">
+              <p className="font-display text-sm uppercase tracking-wider text-white">Closes when sold out</p>
+              <p className="mt-0.5 text-[11px] text-white/45">or {dateOnly(c.closesAt)} at the latest</p>
+            </div>
+          ) : (
+            <p className="text-sm text-white/60">{statusLabel[s]}</p>
+          )}
         </div>
         <div className="mt-6 flex items-center justify-between gap-4 pt-2">
           <div>

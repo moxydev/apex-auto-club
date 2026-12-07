@@ -44,6 +44,11 @@ export const statusLabel: Record<CompetitionStatus, string> = {
   cancelled: "Cancelled",
 };
 
+/** Countdown only shows in the final 7 days; before that we lead with "closes when sold out". */
+export function inFinalWeek(closesAt: string) {
+  return new Date(closesAt).getTime() - Date.now() <= 7 * 86_400_000;
+}
+
 export function percentSold(c: Pick<Competition, "entriesSold" | "maxEntries">) {
   return Math.min(100, Math.round((c.entriesSold / c.maxEntries) * 100));
 }
