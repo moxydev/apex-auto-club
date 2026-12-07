@@ -16,7 +16,8 @@ export default async function FreeEntryPage() {
             <li>Write on an unenclosed postcard (or in a letter) your <strong>full name</strong>, <strong>address</strong>, <strong>date of birth</strong>, <strong>phone number</strong>, <strong>the email address registered to your APEX AUTO CLUB account</strong> and <strong>the competition you want to enter</strong>.</li>
             {s.entryModel === "skill_based" && <li>Include your answer to the competition question.</li>}
             <li>Send it by first or second class post to the address on the right.</li>
-            <li>One entry per envelope or postcard. Bulk entries in one envelope will not be accepted.</li>
+            <li><strong>One free postal entry per person per competition.</strong> Further postcards from the same person (matched by name, address or email) for the same competition will not be entered.</li>
+            <li>One entry per postcard or envelope. Bulk entries in one envelope will not be accepted.</li>
             <li>Your entry must be received before the competition closes. Entries received after closing will not be entered.</li>
           </ol>
           <h2>What happens next</h2>

@@ -25,7 +25,7 @@ export default async function TermsPage() {
       <ol>
         <li>Entries may be purchased online through this website at the price shown on the competition page.</li>
         {s.entryModel === "paid_with_free_route" && (
-          <li>A free entry route is available by post, as described on our <Link href="/free-entry">Free Entry</Link> page. Free entries are treated in exactly the same way as paid entries.</li>
+          <li>A free entry route is available by post, as described on our <Link href="/free-entry">Free Entry</Link> page. Each person may make <strong>one</strong> free postal entry per competition. Free entries are entered into the same draw and have the same chance of winning as paid entries. [Solicitor to confirm the free-entry limit.]</li>
         )}
         {s.entryModel === "skill_based" && (
           <li>Each competition includes a question. {s.wrongAnswerPolicy === "entry_ineligible" ? "Entries with an incorrect answer will not be entered into the selection and will not be refunded." : "An entry may only be completed with a correct answer."} [Solicitor to confirm that the question is of sufficient difficulty to qualify as a genuine skill-based prize competition.]</li>

@@ -10,7 +10,7 @@ export default async function FaqPage() {
   const faqs: { q: string; a: string }[] = [
     { q: "Who can enter?", a: `You must be ${s.minAge} or over and live in ${s.allowedRegions.map((r) => r.replace("_", " ")).join(", ")}. Employees of APEX AUTO CLUB and their households cannot enter. Full eligibility rules are in our terms.` },
     ...(s.entryModel === "paid_with_free_route"
-      ? [{ q: "Can I enter for free?", a: "Yes. Every competition with paid entry also has a free postal entry route. Postal entries go into the same draw with the same chance of winning. See the Free Entry page for instructions." }]
+      ? [{ q: "Can I enter for free?", a: "Yes. Every competition with paid entry also has a free postal entry route. You can make 1 free postal entry per person per competition. It goes into the same draw with the same chance of winning as a paid entry. See the Free Entry page for instructions." }]
       : []),
     ...(s.entryModel === "skill_based"
       ? [{ q: "What happens if I answer the question incorrectly?", a: s.wrongAnswerPolicy === "entry_ineligible" ? "Your entries will not be included in the selection. This is explained before you buy and in the competition terms." : "You won't be able to complete your purchase until you answer correctly." }]

@@ -100,7 +100,7 @@ export default async function EditCompetition({ params, searchParams }: { params
 
       <section className="card mt-8 p-6">
         <h2 className="text-2xl font-semibold">Record a free postal entry</h2>
-        <p className="mt-1 text-sm text-white/50">Log each postal entry on the day it arrives. It receives the next entry number and is linked to the customer&apos;s account if the email matches.</p>
+        <p className="mt-1 text-sm text-white/50">Log each postal entry on the day it arrives. It receives the next entry number and is linked to the customer&apos;s account if the email matches. Limit: 1 free postal entry per person per competition — duplicates are rejected automatically.</p>
         <form action={recordFreeEntry} className="mt-5 grid gap-4 md:grid-cols-2">
           <input type="hidden" name="competitionId" value={c.id} />
           <div><label className="label" htmlFor="fe-name">Full name</label><input id="fe-name" name="fullName" required className="input" /></div>

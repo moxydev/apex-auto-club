@@ -133,7 +133,7 @@ export function EntryPanel({ c, open, entryModel, wrongAnswerPolicy }: Props) {
         <div className="mt-5 border border-gold/30 bg-gold/5 p-4 text-sm">
           <p className="font-display text-base uppercase tracking-wider text-gold">Free entry route available</p>
           <p className="mt-1 text-white/70">
-            You can enter this competition for free by post, with the same chance of winning as a paid entry.{" "}
+            You can enter this competition once for free by post (1 free entry per person). Each entry has the same chance of winning as a paid entry.{" "}
             <Link href="/free-entry" className="text-gold underline underline-offset-4">How to enter free</Link>
           </p>
         </div>

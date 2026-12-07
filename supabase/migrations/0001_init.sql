@@ -450,6 +450,14 @@ declare v_comp public.competitions%rowtype; v_entry uuid; v_free uuid;
 begin
   if not public.can_manage() then raise exception 'Not permitted'; end if;
   select * into v_comp from public.competitions where id = p_competition_id for update;
+  -- One free postal entry per person per competition (matched by email, or by linked account).
+  if exists (
+    select 1 from public.free_entries f
+    where f.competition_id = p_competition_id
+      and (lower(f.email) = lower(trim(p_email)) or (p_user_id is not null and f.user_id = p_user_id))
+  ) then
+    raise exception 'This person has already used their 1 free postal entry for this competition';
+  end if;
   if v_comp.entries_sold + 1 > v_comp.max_entries then raise exception 'Competition full'; end if;
   insert into public.entries (competition_id, user_id, entry_number, source, is_eligible, ineligible_reason)
   values (v_comp.id, p_user_id, v_comp.entries_sold + 1, 'free_postal',
@@ -460,7 +468,7 @@ begin
     status = case when entries_sold + 1 >= max_entries then 'sold_out' else status end
     where id = v_comp.id;
   insert into public.free_entries (competition_id, user_id, full_name, email, postal_address, answer_correct, entry_id, recorded_by)
-  values (v_comp.id, p_user_id, p_full_name, p_email, p_postal_address, p_answer_correct, v_entry, auth.uid())
+  values (v_comp.id, p_user_id, p_full_name, lower(trim(p_email)), p_postal_address, p_answer_correct, v_entry, auth.uid())
   returning id into v_free;
   return v_entry;
 end $$;
@@ -592,3 +600,5 @@ create index if not exists order_items_order_idx on public.order_items(order_id)
 create index if not exists order_items_comp_idx on public.order_items(competition_id);
 create index if not exists refunds_order_idx on public.refunds(order_id);
 create index if not exists draw_audit_draw_idx on public.draw_audit_log(draw_id);
+
+create index if not exists free_entries_comp_email_idx on public.free_entries (competition_id, lower(email));
