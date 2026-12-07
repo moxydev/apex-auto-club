@@ -110,6 +110,7 @@ export const competitionSchema = z
     drawMethodSummary: z.string().trim().max(1000).optional().or(z.literal("")),
   })
   .refine((v) => new Date(v.closesAt) > new Date(v.opensAt), { message: "Closing date must be after the opening date", path: ["closesAt"] })
+  .refine((v) => v.status === "draft" || v.prizeValue > 0, { message: "Enter the prize value before making the competition public", path: ["prizeValue"] })
   .refine((v) => !v.question || (v.answerOptions.length >= 2 && v.correctIndex != null && v.correctIndex < v.answerOptions.length), {
     message: "A question needs at least two answers and a correct answer",
     path: ["answerOptions"],
