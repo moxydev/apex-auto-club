@@ -25,7 +25,7 @@ export default async function NewCompetition() {
           maxEntries: 30000,
           maxPerPerson: 150,
           opensAt: new Date(now).toISOString(),
-          closesAt: new Date(new Date(now).setFullYear(new Date(now).getFullYear() + 1)).toISOString(),
+          closesAt: new Date(new Date(now).setFullYear(new Date(now).getFullYear() + 3)).toISOString(),
           status: "draft",
           isFeatured: false,
           isDemo: false,
