@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import { updateProfileAction, type FormState } from "@/app/account/actions";
 import { Field, FormMessage } from "./Field";
 import { REGIONS } from "@/lib/config";
@@ -10,7 +10,7 @@ export function ProfileForm({ p }: { p: Profile }) {
   const [state, action, pending] = useActionState(updateProfileAction, {} as FormState);
   const e = state.errors || {};
   return (
-    <form action={action} className="space-y-5" noValidate>
+    <form onSubmit={(ev) => { ev.preventDefault(); const fd = new FormData(ev.currentTarget); startTransition(() => action(fd)); }} className="space-y-5" noValidate>
       <FormMessage state={state} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="First name" name="firstName" defaultValue={p.first_name} error={e.firstName} autoComplete="given-name" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { saveCompetition, type CompState } from "@/app/admin/competitions/actions";
 import { FormMessage } from "@/components/forms/Field";
 import { slugify } from "@/lib/format";
@@ -52,6 +52,27 @@ export function CompetitionForm({ v }: { v: CompFormValues }) {
   const [opens, setOpens] = useState(toLocal(v.opensAt));
   const [closes, setCloses] = useState(toLocal(v.closesAt));
   const e = state.errors || {};
+  const topRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to the message after every save so success/errors are always seen.
+  useEffect(() => {
+    if (state.ok || state.errors) topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [state]);
+
+  // Submit without React's automatic form reset, so typed values are never lost.
+  function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    const fd = new FormData(ev.currentTarget);
+    startTransition(() => action(fd));
+  }
+
+  const LABELS: Record<string, string> = {
+    title: "Title", slug: "URL slug", make: "Make", model: "Model", year: "Year", accent: "Accent colour",
+    prizeValue: "Prize value", cashAlternative: "Cash alternative", entryPrice: "Entry price",
+    maxEntries: "Maximum entries", maxPerPerson: "Max entries per person", opensAt: "Opens", closesAt: "Closes",
+    answerOptions: "Answers", question: "Question", description: "Description", drawMethodSummary: "Winner selection method",
+  };
+  const problems = Object.entries(e).filter(([k]) => k !== "form");
 
   const text = (name: keyof CompFormValues, label: string, opts: { type?: string; step?: string; def?: string | number | null; hint?: string } = {}) => (
     <div>
@@ -63,14 +84,25 @@ export function CompetitionForm({ v }: { v: CompFormValues }) {
   );
 
   return (
-    <form action={action} className="space-y-8" noValidate>
+    <form onSubmit={onSubmit} className="space-y-8" noValidate>
+      <div ref={topRef} className="scroll-mt-28" />
       {v.id && <input type="hidden" name="id" value={v.id} />}
       <input type="hidden" name="specs" value={JSON.stringify(specs.filter((s) => s.label && s.value))} />
       <input type="hidden" name="answerOptions" value={JSON.stringify(question ? answers.filter(Boolean) : [])} />
       <input type="hidden" name="correctIndex" value={question && correct != null ? correct : ""} />
       <input type="hidden" name="opensAtIso" value={toIso(opens)} />
       <input type="hidden" name="closesAtIso" value={toIso(closes)} />
-      <FormMessage state={state} />
+      <FormMessage state={state.ok ? { ok: true, message: "Saved ✓ — your changes are live in the database." } : state} />
+      {problems.length > 0 && (
+        <div className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200" role="alert">
+          <p className="font-semibold">Not saved — please fix:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {problems.map(([k, msg]) => (
+              <li key={k}>{LABELS[k.split(".")[0]] ?? (k.startsWith("specs") ? "Specifications" : k)}: {msg}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <section className="card space-y-5 p-6">
         <h2 className="text-2xl font-semibold">Vehicle</h2>
