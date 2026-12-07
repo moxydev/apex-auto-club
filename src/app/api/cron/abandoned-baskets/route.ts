@@ -4,7 +4,7 @@ import { basketReminderEmail, sendEmail } from "@/lib/email";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-// Run hourly (see vercel.json). Sends ONE reminder per abandoned basket, and
+// Runs daily on Vercel Hobby (see vercel.json); hourly works too on paid plans. Sends ONE reminder per abandoned basket, and
 // only to customers who have opted in to marketing emails.
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;

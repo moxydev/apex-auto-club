@@ -67,11 +67,11 @@ Roles: `support` (read-only staff), `manager` (competitions, orders, refunds, dr
 1. Push this folder to a **private** GitHub repository.
 2. At https://vercel.com → **Add New → Project** → import the repo (framework auto-detected).
 3. **Settings → Environment Variables**: add every variable from `.env.example` (use your production URL for `NEXT_PUBLIC_SITE_URL`; generate a long random `CRON_SECRET`).
-4. **Deploy.** `vercel.json` already schedules the hourly abandoned-basket job; Vercel sends `CRON_SECRET` automatically.
+4. **Deploy.** `vercel.json` already schedules the daily abandoned-basket job (10:00 UTC — Vercel Hobby allows one run per day; on Pro you can change it to hourly: `0 * * * *`); Vercel sends `CRON_SECRET` automatically.
 5. In Supabase **Authentication → URL Configuration**, set Site URL to your live URL and add `https://yourdomain.co.uk/auth/callback`.
 6. In Supabase **Authentication → Email**, set up custom SMTP (e.g. Resend) for branded auth emails — the built-in sender is heavily rate-limited.
 
-Other hosts (Netlify, Render, a VPS with `npm run build && npm start`) also work; schedule `GET /api/cron/abandoned-baskets` hourly with header `Authorization: Bearer <CRON_SECRET>`.
+Other hosts (Netlify, Render, a VPS with `npm run build && npm start`) also work; schedule `GET /api/cron/abandoned-baskets` daily (or hourly) with header `Authorization: Bearer <CRON_SECRET>`.
 
 ---
 
