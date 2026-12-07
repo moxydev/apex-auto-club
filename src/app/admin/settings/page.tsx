@@ -15,6 +15,10 @@ export default async function AdminSettings({ searchParams }: { searchParams: Pr
     <>
       <AdminHeader title="Settings & legal controls" intro="Owner only. These switches control whether the site can take real money." />
       <Flash msg={sp.msg} error={sp.error} />
+      <p className="mb-6 border border-white/10 px-4 py-3 text-sm text-white/65">
+        Looking for the promotional banner at the top of the site? It&apos;s in{" "}
+        <a href="/admin/marketing#banner" className="text-gold underline">Marketing → Promotional banner</a>.
+      </p>
 
       <section className="card mb-8 border-amber-400/30 p-6">
         <h2 className="text-2xl font-semibold">1. Independent legal review</h2>

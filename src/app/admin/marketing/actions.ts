@@ -39,7 +39,7 @@ export async function savePromoBanner(fd: FormData) {
   // Settings are owner-only under RLS; managers may edit just these banner fields via the server.
   const sb = createAdminClient();
   const link = String(fd.get("link") || "").trim();
-  await sb
+  const { error } = await sb
     .from("site_settings")
     .update({
       promo_banner_enabled: fd.get("enabled") === "on",
@@ -49,9 +49,10 @@ export async function savePromoBanner(fd: FormData) {
       updated_by: profile.id,
     })
     .eq("id", 1);
+  if (error) redirect(`/admin/marketing?error=${encodeURIComponent("Could not save the banner: " + error.message)}#banner`);
   await sb.from("admin_audit_log").insert({ actor_id: profile.id, action: "promo_banner_updated", entity: "settings", entity_id: "1" });
   revalidatePath("/", "layout");
-  redirect("/admin/marketing?msg=Banner+updated");
+  redirect("/admin/marketing?msg=Banner+saved+—+refresh+the+homepage+to+see+it#banner");
 }
 
 export async function markMessage(fd: FormData) {

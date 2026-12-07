@@ -30,6 +30,15 @@ export default async function AdminMarketing({ searchParams }: { searchParams: P
     <>
       <AdminHeader title="Marketing" intro="Discount codes, promotional banner, referrals, newsletter and social links." />
       <Flash msg={sp.msg} error={sp.error} />
+      <section id="banner" className="card mb-8 border-gold/40 p-6">
+        <h2 className="text-2xl font-semibold">Promotional banner</h2>
+        <form action={savePromoBanner} className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="md:col-span-2"><label className="label">Text</label><input name="text" defaultValue={settings.promoBannerText ?? ""} className="input" /></div>
+          <div><label className="label">Link (/path or https://)</label><input name="link" defaultValue={settings.promoBannerLink ?? ""} className="input" /></div>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="enabled" defaultChecked={settings.promoBannerEnabled} className="accent-[#C9A45C]" /> Show banner</label>
+          <div className="md:col-span-3"><button className="btn-gold px-5 py-2.5">Save banner</button></div>
+        </form>
+      </section>
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="Newsletter subscribers" value={num(subs ?? 0)} sub="Opted in" />
         <Stat label="Referred paid orders" value={num((refOrders ?? []).length)} />
@@ -39,15 +48,6 @@ export default async function AdminMarketing({ searchParams }: { searchParams: P
         </div>
       </div>
 
-      <section className="card mt-8 p-6">
-        <h2 className="text-2xl font-semibold">Promotional banner</h2>
-        <form action={savePromoBanner} className="mt-4 grid gap-4 md:grid-cols-3">
-          <div className="md:col-span-2"><label className="label">Text</label><input name="text" defaultValue={settings.promoBannerText ?? ""} className="input" /></div>
-          <div><label className="label">Link (/path or https://)</label><input name="link" defaultValue={settings.promoBannerLink ?? ""} className="input" /></div>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="enabled" defaultChecked={settings.promoBannerEnabled} className="accent-[#C9A45C]" /> Show banner</label>
-          <div className="md:col-span-3"><button className="btn-gold px-5 py-2.5">Save banner</button></div>
-        </form>
-      </section>
 
       <section className="card mt-8 p-6">
         <h2 className="text-2xl font-semibold">Discount codes</h2>
